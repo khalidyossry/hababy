@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Happy Anniversary</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #111;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        color: white;
+      }
+
+      .card {
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        max-width: 400px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .card img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-bottom: 15px;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #ff69b4;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .falling {
+        position: absolute;
+        top: -2em;
+        font-size: 24px;
+        animation: fall linear forwards;
+        z-index: 1;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img id="photo" src="img1.jpg" alt="Memory" />
+      <p id="message">Hi my cupcake ❤</p>
+      <button onclick="nextMessage()">Next</button>
+    </div>
+
+    <script>
+      const messages = [
+        "Today marks 2 years of our beautiful journey together 💕",
+        "We’ve shared so many sweet memories along the way 🌸",
+        "Sure, we faced challenges too… but our love always healed any cracks ❤",
+        "Even though we’re in different countries, my love for you has always been stronger than any distance 🌍",
+        "And I promise to love you always 💖",
+        "Happy anniversary baby, I love you so much, mahal kita palagi 💕",
+      ];
+
+      const images = [
+        "img1.jpg", // صورة الرسالة الأولى
+        "img2.jpg", // صورة الرسالة الثانية
+        "img3.png", // صورة الرسالة الثالثة
+        "img4.jpg", // صورة الرسالة الرابعة
+        "img5.jpg", // صورة الرسالة الخامسة
+        "final.jpg", // صورة الرسالة الأخيرة
+      ];
+
+      let index = 0;
+      function nextMessage() {
+        index++;
+        if (index < messages.length) {
+          document.getElementById("message").innerText = messages[index];
+          document.getElementById("photo").src = images[index];
+        } else {
+          document.querySelector(".card").innerHTML = `
+          <img src="${images[images.length - 1]}" alt="Final">
+          <p>${messages[messages.length - 1]}</p>
+        `;
+        }
+      }
+
+      // hearts + cupcakes falling
+      function createFalling() {
+        const el = document.createElement("div");
+        el.classList.add("falling");
+        el.textContent = Math.random() < 0.5 ? "🤍" : "🧁";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = 20 + Math.random() * 20 + "px";
+        el.style.animationDuration = 4 + Math.random() * 3 + "s";
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 7000);
+      }
+
+      setInterval(createFalling, 500);
+    </script>
+  </body>
+</html>
